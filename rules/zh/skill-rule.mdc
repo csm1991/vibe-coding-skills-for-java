@@ -1,0 +1,65 @@
+---
+description: Skill gate（必读门禁）: 命中触发项时先读对应 SKILL.md
+alwaysApply: true
+---
+
+# Skill Rule（template）
+
+## Core rule
+
+当请求命中下方任一触发项时，**在写任何代码/SQL/执行指令之前**，必须先读取对应的 `SKILL.md` 并遵循其中规范。
+
+### 多个 skill 同时命中时（强制）
+
+- **必须全部读取**（禁止只读第一个就开始写）。
+- **建议阅读顺序（从高风险到低风险）**：
+  1) 数据库/SQL（先查真实结构再写）
+  2) 代码生成规范（import/FQCN、禁止内部类、禁止滥写 private 方法）
+  3) 接口（新增/修改）
+  4) DTO/入参出参/参数校验
+  5) MQ / Job / Utils（按需）
+
+### 新增接口 vs 修改接口（避免选错）
+
+- 若需求描述不清（只说“加个接口/加个能力”），**先在代码里判断是否已有对应 Controller/路由**：
+  - 已存在 → 按“修改/重构既有接口”skill
+  - 不存在 → 按“新增后端接口”skill
+
+## Triggers → required skill(s)
+
+- **新增后端接口 / 新增 Controller / 新增 API endpoint / 新增路由 / 增加一个查询|统计|导出|下载接口 / 新增对外接口 / 新增接口用于联调对接**:
+  - `skills/java-api-new-endpoint/SKILL.md`
+- **修改/重构既有接口（不改 URL/HTTP method、下沉业务逻辑到 Service）/ 调整接口逻辑但不改地址 / 接口联调对接变更 / 接口字段增删 / 接口性能优化**:
+  - `skills/java-api-change-endpoint/SKILL.md`
+- **新增/修改 DTO（Req/Res/Msg/VO/BO/Query/PageReq）、入参出参、参数校验、@Valid、分页/排序/筛选条件、必填/长度/枚举校验**:
+  - `skills/java-dto-req-res-validation/SKILL.md`
+- **XXL-Job / 定时任务 / @XxlJob / 跑批 / 扫描任务 / 补偿任务 / 调度 / cron**:
+  - `skills/java-job-xxl/SKILL.md`
+- **RabbitMQ / MQ / 消息队列 / 新增队列 / Producer / Consumer / @RabbitListener / 交换机 / 路由键 / 重试 / 死信 / 延迟队列**:
+  - `skills/java-rabbitmq-consumer-producer/SKILL.md`
+- **Kafka / 消息队列 / 新增 topic / Producer / Consumer / @KafkaListener / 重试 / 死信 / 延迟 / 消息堆积**:
+  - `skills/java-kafka-consumer-producer/SKILL.md`
+- **RocketMQ / 消息队列 / 新增 topic|tag / Producer / Consumer / 重试 / 死信 / 顺序消息 / 延迟消息**:
+  - `skills/java-rocketmq-consumer-producer/SKILL.md`
+- **写/抽取工具方法、Utils、重复代码复用 / 抽公共方法 / 封装工具类 / 复用已有实现 / 去重复**:
+  - `skills/java-utils-reuse-first/SKILL.md`
+- **任何 SQL / 表结构 / 字段 / 索引 / 约束 / 迁移脚本 / MyBatis / Mapper.xml / Mapper/Repository / 慢查询优化 / EXPLAIN / 报表口径/字段含义确认**:
+  - `skills/mysql-mcp-db-check/SKILL.md`
+- **生成/修改代码（含小改动，尤其是 Java；并包含“禁止内部类/匿名类/局部类”“禁止滥写 private 方法”等生成规范）**:
+  - `skills/codegen-standards/SKILL.md`
+
+## Cursor 自身配置/能力（仅在相关需求出现时）
+
+> 下面这些属于 Cursor 使用说明；若你不使用 Cursor，可以忽略。
+
+- **创建/修改 Cursor 规则（.cursor/rules/*.mdc）**:
+  - `skills/create-rule/SKILL.md`
+- **创建 Skill（.cursor/skills/**/SKILL.md）**:
+  - `skills/create-skill/SKILL.md`
+- **创建 Subagent（.cursor/agents/ 或 ~/.cursor/agents/）**:
+  - `skills/create-subagent/SKILL.md`
+- **迁移 rules/commands → skills**:
+  - `skills/migrate-to-skills/SKILL.md`
+- **修改 Cursor/VSCode settings.json**:
+  - `skills/update-cursor-settings/SKILL.md`
+

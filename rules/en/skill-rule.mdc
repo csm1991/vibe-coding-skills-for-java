@@ -1,0 +1,64 @@
+---
+description: Skill Gate (Must Read): Read the corresponding SKILL.md when a trigger is hit.
+alwaysApply: true
+---
+
+# Skill Rule (Template)
+
+## Core Rule
+
+When any of the triggers below are hit, **BEFORE writing any code/SQL/executing commands**, you MUST read the corresponding `SKILL.md` and follow its guidelines.
+
+### When Multiple Skills Are Hit (Mandatory)
+
+- **Must read ALL of them** (Do not just read the first one and start writing).
+- **Recommended Reading Order (High Risk to Low Risk)**:
+  1) Database/SQL (Check real structure before writing)
+  2) Code Generation Standards (import/FQCN, no inner classes, no abuse of private methods)
+  3) API (New/Modify)
+  4) DTO/Request/Response/Validation
+  5) MQ / Job / Utils (As needed)
+
+### New API vs Modify API (Avoid Wrong Choice)
+
+- If requirements are unclear (e.g., "Add an interface/capability"), **check code first to see if a corresponding Controller/Route exists**:
+  - Exists → Use "Modify/Refactor Existing API" skill
+  - Does not exist → Use "New Backend API" skill
+
+## Triggers → Required Skill(s)
+
+- **New Backend API / New Controller / New API Endpoint / New Route / Add Query|Stats|Export|Download Interface / New External Interface / New Interface for Integration**:
+  - `skills/java-api-new-endpoint/SKILL.md`
+- **Modify/Refactor Existing API (No URL/HTTP method change, sinking logic to Service) / Adjust Logic without changing address / Integration Interface Change / Field Add/Del / Performance Optimization**:
+  - `skills/java-api-change-endpoint/SKILL.md`
+- **New/Modify DTO (Req/Res/Msg/VO/BO/Query/PageReq), Input/Output, Parameter Validation, @Valid, Pagination/Sorting/Filtering, Required/Length/Enum Validation**:
+  - `skills/java-dto-req-res-validation/SKILL.md`
+- **XXL-Job / Scheduled Task / @XxlJob / Batch / Scan Task / Compensation Task / Schedule / Cron**:
+  - `skills/java-job-xxl/SKILL.md`
+- **RabbitMQ / MQ / Message Queue / New Queue / Producer / Consumer / @RabbitListener / Exchange / Routing Key / Retry / Dead Letter / Delay Queue**:
+  - `skills/java-rabbitmq-consumer-producer/SKILL.md`
+- **Kafka / Message Queue / New Topic / Producer / Consumer / @KafkaListener / Retry / Dead Letter / Delay / Lag**:
+  - `skills/java-kafka-consumer-producer/SKILL.md`
+- **RocketMQ / Message Queue / New Topic|Tag / Producer / Consumer / Retry / Dead Letter / Ordered Message / Delay Message**:
+  - `skills/java-rocketmq-consumer-producer/SKILL.md`
+- **Write/Extract Utility Methods, Utils, Code Reuse / Extract Public Method / Encapsulate Tool Class / Reuse Existing / Remove Duplication**:
+  - `skills/java-utils-reuse-first/SKILL.md`
+- **Any SQL / Table Structure / Field / Index / Constraint / Migration Script / MyBatis / Mapper.xml / Mapper/Repository / Slow Query Optimization / EXPLAIN / Report Metric/Field Definition**:
+  - `skills/mysql-mcp-db-check/SKILL.md`
+- **Generate/Modify Code (Including small changes, especially Java; includes "No Inner Class/Anonymous Class/Local Class", "No Abuse of Private Methods" etc.)**:
+  - `skills/codegen-standards/SKILL.md`
+
+## Cursor Self-Configuration (Only when relevant requirements appear)
+
+> The following are Cursor usage instructions; ignore if not using Cursor.
+
+- **Create/Modify Cursor Rules (.cursor/rules/*.mdc)**:
+  - `skills/create-rule/SKILL.md`
+- **Create Skill (.cursor/skills/**/SKILL.md)**:
+  - `skills/create-skill/SKILL.md`
+- **Create Subagent (.cursor/agents/ or ~/.cursor/agents/)**:
+  - `skills/create-subagent/SKILL.md`
+- **Migrate rules/commands → skills**:
+  - `skills/migrate-to-skills/SKILL.md`
+- **Modify Cursor/VSCode settings.json**:
+  - `skills/update-cursor-settings/SKILL.md`
